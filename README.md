@@ -1,89 +1,69 @@
-# Corrida da Boa Alimentação 🏃‍♂️🍏🍔
+# Corrida da Boa Alimentação
 
-**Corrida da Boa Alimentação** é um jogo 2D no estilo *Endless Runner* desenvolvido em Python com a biblioteca `pygame-ce`. O objetivo do jogo é promover a conscientização sobre hábitos alimentares de forma divertida e dinâmica.
+Jogo 2D de corrida infinita em Python sobre hábitos alimentares. O jogador troca de faixa para coletar alimentos saudáveis e desviar dos ultraprocessados. Projeto acadêmico desenvolvido em três entregas (sprints).
 
-Este projeto foi desenvolvido como parte de uma entrega acadêmica focada em boas práticas de engenharia de software, modularização, controle de versão (Git) e entrega contínua através de *sprints*.
+## O que faz
 
-## 🎮 Sobre o Jogo
+- Pista com três faixas, vista de cima, em tela cheia e adaptada à resolução do monitor.
+- Alimento saudável soma 1 ponto e reduz o peso em 0,5 kg, até o mínimo de 70 kg.
+- Alimento ultraprocessado aumenta o peso em 2,5 kg. A partida começa em 75 kg e termina em 95 kg.
+- A velocidade e a frequência dos itens aumentam com os pontos e com o tempo.
+- Menu inicial, pausa, reinício e tela de fim de jogo.
+- Partículas, textos flutuantes, tremor de tela e fundo em parallax.
 
-Você controla um corredor em uma movimentada avenida de 3 faixas. Seu objetivo é manter a saúde em dia enquanto corre!
-* **Colete alimentos saudáveis** (maçãs, brócolis, etc.) para ganhar pontos e reduzir seu peso.
-* **Desvie de alimentos ultraprocessados** (hambúrgueres, donuts, etc.) que aumentam o seu peso rapidamente.
-* Fique de olho no **Indicador de Peso** (HUD)! Se o marcador chegar à zona vermelha (excesso de peso máximo), é *Game Over*.
-* A dificuldade aumenta progressivamente conforme você sobrevive.
+## Controles
 
-## ⚙️ Tecnologias Utilizadas
+| Tecla | Ação |
+|---|---|
+| Seta esquerda ou A | Faixa da esquerda |
+| Seta direita ou D | Faixa da direita |
+| Espaço | Inicia, retoma da pausa ou reinicia após o fim de jogo |
+| Enter | Inicia no menu |
+| P | Pausa e retoma |
+| R / M (na pausa) | Reinicia / volta ao menu |
+| Esc | Fecha o jogo |
 
-* **Linguagem:** Python 3.x
-* **Motor Gráfico:** pygame-ce (Community Edition)
-* **Empacotamento:** PyInstaller (para geração do executável `.exe`)
-* **Arquitetura:** Orientação a Objetos, com separação de responsabilidades (Lógica, Entidades, UI, Estados).
+## Tecnologias
 
-## 📂 Estrutura do Projeto
+Python, pygame-ce, PyInstaller
 
-```text
-corrida_boa_alimentacao/
-├── assets/                  # Arquivos de mídia (imagens, sons, fontes)
-│   └── images/              # Sprites do jogador e comidas
-├── src/                     # Código-fonte principal
-│   ├── main.py              # Ponto de entrada e loop do jogo
-│   ├── config.py            # Variáveis globais e configurações
-│   ├── game_state.py        # Gerenciamento de estados e regras 
-│   ├── entities/            # Classes dos objetos do jogo
-│   │   ├── player.py        
-│   │   ├── item.py          
-│   │   └── spawner.py       
-│   └── ui/                  # Interface de usuário
-│       └── hud.py           
-├── .gitignore               # Arquivos ignorados pelo Git
-├── requirements.txt         # Dependências do projeto
-└── README.md                # Este documento
+## Como executar
+
+Requer Python 3.10 ou superior.
+
+```bash
+git clone https://github.com/Edy-py/Ifinity_run.git
+cd Ifinity_run
+pip install -r requirements.txt
+python src/main.py
 ```
 
-## 🚀 Como Executar o Jogo
+No Windows também é possível abrir `dist/CorridaBoaAlimentacao/CorridaBoaAlimentacao.exe`, sem instalar Python. Mantenha a pasta `_internal` ao lado do executável.
 
-Existem duas formas de jogar: rodando através do código-fonte ou utilizando o executável final (Build).
+Os sprites já estão no repositório. Para gerá-los de novo:
 
-### Opção 1: Código-Fonte (Recomendado para Desenvolvedores)
+```bash
+python gerar_assets.py
+```
 
-1. Certifique-se de ter o [Python](https://www.python.org/) instalado na sua máquina.
-2. Clone este repositório ou baixe os arquivos.
-3. Abra o terminal na pasta raiz do projeto.
-4. Crie e ative um ambiente virtual:
-   ```bash
-   python -m venv venv
-   # No Windows (PowerShell):
-   .\venv\Scripts\activate
-   # No Linux/Mac:
-   source venv/bin/activate
-   ```
-5. Instale as dependências:
-   ```bash
-   pip install -r requirements.txt
-   ```
-6. Execute o jogo:
-   ```bash
-   python src/main.py
-   ```
+## Estrutura
 
-### Opção 2: Executável (Windows)
+| Arquivo ou pasta | Conteúdo |
+|---|---|
+| `src/main.py` | Laço principal e desenho da pista |
+| `src/config.py` | Constantes do jogo e cálculo do layout |
+| `src/game_state.py` | Estados, peso, pontuação e dificuldade |
+| `src/entities/` | Jogador, itens e geração de itens com colisão |
+| `src/ui/` | Menu, painel de informações e efeitos visuais |
+| `gerar_assets.py` | Geração dos sprites por código |
+| `assets/images/` | Sprites do jogador e dos alimentos |
+| `dist/` | Versão compilada para Windows |
 
-1. Baixe o arquivo `.zip` da entrega final.
-2. Extraia a pasta `CorridaBoaAlimentacao` em seu computador.
-3. Certifique-se de que a pasta `assets` está no mesmo diretório do arquivo `.exe`.
-4. Dê um duplo clique em `CorridaBoaAlimentacao.exe`.
-*Nota: Caso o Windows SmartScreen bloqueie o jogo, clique em "Mais informações" e depois em "Executar mesmo assim", ou desative temporariamente o "Controle Inteligente de Aplicativos".*
+## Limitações
 
-## 🕹️ Controles
+- O jogo não tem som.
+- A pontuação não é salva entre partidas.
 
-* **Seta para a Esquerda / Tecla A:** Move o personagem para a faixa da esquerda.
-* **Seta para a Direita / Tecla D:** Move o personagem para a faixa da direita.
-* **Barra de Espaço:** Inicia o jogo no Menu Principal / Reinicia a partida na tela de Game Over.
-* **ESC:** Fecha o jogo.
+## Autor
 
-## 📝 Notas Acadêmicas (Sprints)
-
-O desenvolvimento seguiu uma metodologia ágil dividida em 3 entregas:
-* **Sprint 1:** Protótipo jogável com movimentação Top-Down, faixas e colisões.
-* **Sprint 2:** Implementação do sistema de pontuação, gerenciamento de peso progressivo e Game Over.
-* **Sprint 3:** Polimento visual, Menu Inicial, substituição de placeholders por sprites gerados e compilação de Build (`.exe`).
+**Edílson Alves da Silva**, Ciência da Computação, Universidade Federal de Catalão (UFCAT).
